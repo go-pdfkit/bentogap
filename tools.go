@@ -226,7 +226,7 @@ var tools = []tool{
 	{"edit", "Adjust Colors", have, "`Brighten or deepen them` on the Redraw tab, which it was split onto for crowding the File tab (app v0.32.0), on convert.Redraw — ⛔ the two spin buttons are read as PERCENTAGES, so 100 % contrast means \"leave it alone\" (convert's 1), and a zero never reaches convert, which treats it as 1 because 0 \"would turn every page into a flat grey rectangle\". ⚠ rasterises"},
 
 	// ---- Automate (1) ----
-	{"automate", "PDF Workflow Builder", missing, asked + " for \"workflow\""},
+	{"automate", "PDF Workflow Builder", have, "The playground's Workflow tab (go-pdfkit/playground v0.61.0, on ops workflow v0.44.1): a node-graph canvas (toolkit's NodeGraph) with a toolbox of steps, wires that ops itself accepts or refuses with its own sentence, per-step status on a run, one PDF or a ZIP out through Save, and BentoPDF's own workflow `.json` imported and exported (a round-trip test holds it). ⛔ Passwords are kept in the page's memory only: no export, template, status line or error holds one. A BentoPDF node ops cannot run is listed, dimmed, with ops' reason"},
 
 	// ---- Convert to PDF (33) ----
 	// ⛔ THE WORKBENCH ALREADY DOES THESE, and I filed them as unreachable by
