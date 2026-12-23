@@ -83,7 +83,7 @@ var acrobat = []acrobatTool{
 
 	// Scan & OCR
 	a("scan & ocr", "Recognise text (searchable)", have,
-		"`pdfops ocr` run.go:76, `ocrtext` :75; ocr.go:156; workflow/nodes.go:104 OCRNode (go-images/ocr/lstm); ribbon:402,407 \"Make it searchable\". Limit: `eng` only, model supplied by the user. ⛔ BentoPDF's OCR PDF row still says `missing` (tools.go) and is not linked: it flips with playground v0.62.0"),
+		"`pdfops ocr` run.go:76, `ocrtext` :75; ocr.go:156; workflow/nodes.go:104 OCRNode (go-images/ocr/lstm); ribbon:402,407 \"Make it searchable\". Limit: `eng` only, model supplied by the user. Linked to BentoPDF's OCR PDF row, which flipped to `have` with playground v0.62.0", "OCR PDF"),
 	a("scan & ocr", "Scan clean-up (deskew, blank removal)", have, `ribbon:391 "Straighten the scan", :331; deskew.go:211`, "Deskew PDF", "Remove Blank Pages"),
 
 	// Export PDF

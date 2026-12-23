@@ -18,7 +18,7 @@ go run . --table acrobat --only missing  # just one
 
 59 rows in 14 sections, censused 2026-12-23: **25 have, 6 partly, 6 elsewhere, 19 MISSING, 3 declined** (the cloud services: e-signature requests, shared review, the AI assistant). `go run .` without `--table` is still the BentoPDF table.
 
-⛔ **Where a row overlaps a BentoPDF row it names it, and a test asserts the two verdicts agree** (`TestAcrobatRowsAgreeWithBentoPDF`), so the tables cannot drift. A row whose verdict differs (Acrobat's wider *Remove Hidden Information* against *Sanitize PDF*; *Optimize PDF* against *Compress PDF*) carries no link and says why. **Recognise text (OCR) is unlinked on purpose**: the fleet has an engine (`pdfops ocr`), but BentoPDF's *OCR PDF* row still says `missing` until playground v0.62.0 lands.
+⛔ **Where a row overlaps a BentoPDF row it names it, and a test asserts the two verdicts agree** (`TestAcrobatRowsAgreeWithBentoPDF`), so the tables cannot drift. A row whose verdict differs (Acrobat's wider *Remove Hidden Information* against *Sanitize PDF*; *Optimize PDF* against *Compress PDF*) carries no link and says why. **Recognise text (OCR) is linked to BentoPDF's *OCR PDF*** since playground v0.62.0 shipped the tool (`pdfops ocr`, go-pdfkit/ops `ocr.go`): both say `have`, and `TestAcrobatOCRAgreesWithBentoPDF` fails if either row is renamed or removed.
 
 ⛔ **Bibliography limit.** `helpx.adobe.com` answered HTTP 403, so Adobe's tool-centre grouping was not opened. Read: `adobe.com/acrobat/acrobat-pro.html`, `/acrobat/features.html`, `/acrobat/online.html`, `/acrobat/pricing/compare-versions.html`. A row marked † takes its name from the brief's list only.
 
@@ -34,11 +34,11 @@ That is the failure this tool was built to detect, happening to the tool itself.
 
 | verdict | n | what it means |
 |---|---:|---|
-| **have** | 79 | the workbench does it, under its own name |
+| **have** | 80 | the workbench does it, under its own name |
 | **partly** | 6 | it does some of it, and the gap is worth naming |
 | **elsewhere** | 20 | the fleet already does it and the ribbon does not |
 | **declined** | 0 | not a gap: a decision, said out loud |
-| **MISSING** | 6 | it does not exist anywhere in the fleet |
+| **MISSING** | 5 | it does not exist anywhere in the fleet |
 | | **111** | every row judged, none skipped |
 
 ## What makes it an inventory rather than a list of opinions

@@ -99,22 +99,33 @@ func TestAcrobatRowsAgreeWithBentoPDF(t *testing.T) {
 	}
 }
 
-// OCR is deliberately unlinked while BentoPDF's row still says missing.
-func TestAcrobatOCRIsNotLinkedWhileBentoPDFDisagrees(t *testing.T) {
-	for _, r := range acrobat {
-		if r.name == "Recognise text (searchable)" {
-			if len(r.bg) != 0 {
-				t.Error("OCR is linked to BentoPDF; its verdicts disagree until playground v0.62.0")
-			}
-			for _, b := range tools {
-				if b.name == "OCR PDF" && b.v == r.v {
-					t.Error("BentoPDF's OCR PDF now agrees: link the row and delete this test")
-				}
-			}
-			return
+// OCR is linked: since playground v0.62.0 both tables say have. The test
+// fails when either row is renamed or removed, rather than passing silently.
+func TestAcrobatOCRAgreesWithBentoPDF(t *testing.T) {
+	var acro *acrobatTool
+	var bento *tool
+	for i := range acrobat {
+		if acrobat[i].name == "Recognise text (searchable)" {
+			acro = &acrobat[i]
 		}
 	}
-	t.Error("the OCR row is missing")
+	for i := range tools {
+		if tools[i].name == "OCR PDF" {
+			bento = &tools[i]
+		}
+	}
+	if acro == nil {
+		t.Fatal("the Acrobat row \"Recognise text (searchable)\" is missing or renamed")
+	}
+	if bento == nil {
+		t.Fatal("the BentoPDF row \"OCR PDF\" is missing or renamed")
+	}
+	if acro.v != bento.v {
+		t.Errorf("Acrobat says %s, BentoPDF says %s", acro.v, bento.v)
+	}
+	if len(acro.bg) != 1 || acro.bg[0] != "OCR PDF" {
+		t.Errorf("the Acrobat row links %v, want [OCR PDF]", acro.bg)
+	}
 }
 
 func TestTheTableFlagSelectsAcrobat(t *testing.T) {
