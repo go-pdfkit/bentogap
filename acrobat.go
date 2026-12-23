@@ -30,8 +30,8 @@ func a(section, name string, v verdict, witness string, bg ...string) acrobatToo
 // ⛔ BIBLIOGRAPHY LIMIT. helpx.adobe.com answered HTTP 403, so Adobe's tool-centre
 // grouping was NOT opened. Opened: adobe.com/acrobat/acrobat-pro.html,
 // /acrobat/features.html, /acrobat/online.html and
-// /acrobat/pricing/compare-versions.html. A witness starting with "†" names its
-// tool from the brief's list only, not from an opened Adobe page.
+// /acrobat/pricing/compare-versions.html. A row NAME starting with "†" takes its
+// name from the brief's list only, not from an opened Adobe page.
 //
 // ⛔ OCR carries NO BentoPDF link on purpose. The BentoPDF "OCR PDF" row still
 // says `missing`; the fleet has an engine (ops ocr.go, go-images/ocr) and that
@@ -99,7 +99,7 @@ var acrobat = []acrobatTool{
 	a("export pdf", "To text / markdown / data", have, "ribbon:820,865,870; `pdfops text|markdown|tables`", "PDF to Text"),
 
 	// Combine / Organize / Compare
-	a("organize", "Combine files", have, "ribbon Organize tab", "Merge PDFs"),
+	a("organize", "Combine files", have, "Merge on the Sheet tab (playground ribbon.go:87,457; panel.go:47)", "Merge PDFs"),
 	a("organize", "Organize pages (insert, delete, rotate, split, extract, reorder)", have, "ribbon:326 and others",
 		"Organize Pages", "Split PDFs", "Delete Pages", "Rotate PDF", "Extract Pages"),
 	a("organize", "Compare files", partly, "ribbon:810; compare.go:131; no side-by-side or overlay view", "Compare PDFs"),

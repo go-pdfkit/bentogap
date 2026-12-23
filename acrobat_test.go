@@ -106,6 +106,11 @@ func TestAcrobatOCRIsNotLinkedWhileBentoPDFDisagrees(t *testing.T) {
 			if len(r.bg) != 0 {
 				t.Error("OCR is linked to BentoPDF; its verdicts disagree until playground v0.62.0")
 			}
+			for _, b := range tools {
+				if b.name == "OCR PDF" && b.v == r.v {
+					t.Error("BentoPDF's OCR PDF now agrees: link the row and delete this test")
+				}
+			}
 			return
 		}
 	}
