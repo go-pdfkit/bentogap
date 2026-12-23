@@ -33,11 +33,9 @@ func a(section, name string, v verdict, witness string, bg ...string) acrobatToo
 // /acrobat/pricing/compare-versions.html. A row NAME starting with "†" takes its
 // name from the brief's list only, not from an opened Adobe page.
 //
-// ⛔ OCR carries NO BentoPDF link on purpose. The BentoPDF "OCR PDF" row still
-// says `missing`; the fleet has an engine (ops ocr.go, go-images/ocr) and that
-// row flips when playground v0.62.0 lands. Linking now would make the agreement
-// test fail, and unlinking the row silently would hide the disagreement -- so the
-// disagreement is written here.
+// OCR is linked to BentoPDF's "OCR PDF" row: both say `have` since playground
+// v0.62.0 (ops ocr.go), and TestAcrobatOCRAgreesWithBentoPDF fails if either row
+// is renamed or removed.
 var acrobat = []acrobatTool{
 	// Edit PDF
 	a("edit pdf", "Edit text in place", have, `playground ribbon:686 "Replace the words"`, "Edit PDF Text"),

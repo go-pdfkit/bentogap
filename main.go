@@ -160,7 +160,7 @@ const (
 	// in the workbench, it is a tool that has not been put on its ribbon.
 	elsewhere
 	// declined: it is not a gap. A browser PDF workbench is not an office suite
-	// and not an OCR engine, and saying so is a decision, not an oversight.
+	// and not a cloud service, and saying so is a decision, not an oversight.
 	declined
 )
 
