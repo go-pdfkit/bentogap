@@ -46,7 +46,7 @@ func main() {
 // RootCmd builds the command, so a test can drive it with SetArgs and SetOut
 // rather than through the process.
 func RootCmd() *cobra.Command {
-	var only string
+	var only, table string
 	cmd := &cobra.Command{
 		Use:   "bentogap",
 		Short: "What BentoPDF offers that the go-pdfkit workbench does not",
@@ -59,11 +59,19 @@ func RootCmd() *cobra.Command {
 		Args:         cobra.NoArgs,
 		SilenceUsage: true,
 		RunE: func(cmd *cobra.Command, _ []string) error {
-			return report(cmd.OutOrStdout(), tools, only)
+			switch strings.ToLower(table) {
+			case "bentopdf":
+				return reportFrom(cmd.OutOrStdout(), tools, only, "BentoPDF's tables")
+			case "acrobat":
+				return reportFrom(cmd.OutOrStdout(), acrobatTools(), only, acrobatSource)
+			}
+			return fmt.Errorf("--table %q is not a table: it is one of bentopdf, acrobat", table)
 		},
 	}
 	cmd.Flags().StringVar(&only, "only", "",
 		"print just one verdict (have, partly, missing, elsewhere, declined)")
+	cmd.Flags().StringVar(&table, "table", "bentopdf",
+		"which table to print: bentopdf (default) or acrobat (Adobe Acrobat Pro parity)")
 	return cmd
 }
 
@@ -86,6 +94,11 @@ func verdictNamed(s string) (verdict, bool) {
 // report prints the partition and the denominator, and fails if anything was
 // left unjudged.
 func report(out io.Writer, all []tool, only string) error {
+	return reportFrom(out, all, only, "BentoPDF's tables")
+}
+
+// reportFrom is report for any table; source names what the rows were read from.
+func reportFrom(out io.Writer, all []tool, only, source string) error {
 	want, ok := verdictNamed(only)
 	if only != "" && !ok {
 		return fmt.Errorf("--only %q is not a verdict: it is one of have, partly, missing, elsewhere, declined", only)
@@ -121,8 +134,8 @@ func report(out io.Writer, all []tool, only string) error {
 		}
 	}
 
-	fmt.Fprintf(out, "\n%d tools read from BentoPDF's tables; %d judged, %d not\n",
-		len(all), len(all)-counts[unjudged], counts[unjudged])
+	fmt.Fprintf(out, "\n%d tools read from %s; %d judged, %d not\n",
+		len(all), source, len(all)-counts[unjudged], counts[unjudged])
 	if counts[unjudged] > 0 {
 		fmt.Fprintln(out, "⛔ a tool with no verdict is a gap nobody has looked at")
 		return fmt.Errorf("%d tool(s) carry no verdict", counts[unjudged])

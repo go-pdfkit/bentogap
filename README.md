@@ -7,6 +7,21 @@ go run .                 # every verdict
 go run . --only missing  # just one
 ```
 
+## The Acrobat Pro table
+
+A second, separate table judges the workbench against Adobe Acrobat Pro, in the same verdicts and with the same denominator. It lives in `acrobat.go`, never in BentoPDF's rows:
+
+```
+go run . --table acrobat                 # every verdict
+go run . --table acrobat --only missing  # just one
+```
+
+59 rows in 14 sections, censused 2026-12-23: **25 have, 6 partly, 6 elsewhere, 19 MISSING, 3 declined** (the cloud services: e-signature requests, shared review, the AI assistant). `go run .` without `--table` is still the BentoPDF table.
+
+⛔ **Where a row overlaps a BentoPDF row it names it, and a test asserts the two verdicts agree** (`TestAcrobatRowsAgreeWithBentoPDF`), so the tables cannot drift. A row whose verdict differs (Acrobat's wider *Remove Hidden Information* against *Sanitize PDF*; *Optimize PDF* against *Compress PDF*) carries no link and says why. **Recognise text (OCR) is unlinked on purpose**: the fleet has an engine (`pdfops ocr`), but BentoPDF's *OCR PDF* row still says `missing` until playground v0.62.0 lands.
+
+⛔ **Bibliography limit.** `helpx.adobe.com` answered HTTP 403, so Adobe's tool-centre grouping was not opened. Read: `adobe.com/acrobat/acrobat-pro.html`, `/acrobat/features.html`, `/acrobat/online.html`, `/acrobat/pricing/compare-versions.html`. A row marked † takes its name from the brief's list only.
+
 ## Why this is a repository
 
 It was a directory on one workstation. `go-pdfkit/playground#71` published its numbers, the table was corrected five times in a single morning, **and the issue was never re-rendered from the program** — so it went on saying "58 missing" long after the instrument said otherwise.
