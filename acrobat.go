@@ -33,11 +33,9 @@ func a(section, name string, v verdict, witness string, bg ...string) acrobatToo
 // /acrobat/pricing/compare-versions.html. A row NAME starting with "†" takes its
 // name from the brief's list only, not from an opened Adobe page.
 //
-// ⛔ OCR carries NO BentoPDF link on purpose. The BentoPDF "OCR PDF" row still
-// says `missing`; the fleet has an engine (ops ocr.go, go-images/ocr) and that
-// row flips when playground v0.62.0 lands. Linking now would make the agreement
-// test fail, and unlinking the row silently would hide the disagreement -- so the
-// disagreement is written here.
+// OCR is linked to BentoPDF's "OCR PDF" row: both say `have` since playground
+// v0.62.0 (ops ocr.go), and TestAcrobatOCRAgreesWithBentoPDF fails if either row
+// is renamed or removed.
 var acrobat = []acrobatTool{
 	// Edit PDF
 	a("edit pdf", "Edit text in place", have, `playground ribbon:686 "Replace the words"`, "Edit PDF Text"),
@@ -83,7 +81,7 @@ var acrobat = []acrobatTool{
 
 	// Scan & OCR
 	a("scan & ocr", "Recognise text (searchable)", have,
-		"`pdfops ocr` run.go:76, `ocrtext` :75; ocr.go:156; workflow/nodes.go:104 OCRNode (go-images/ocr/lstm); ribbon:402,407 \"Make it searchable\". Limit: `eng` only, model supplied by the user. ⛔ BentoPDF's OCR PDF row still says `missing` (tools.go) and is not linked: it flips with playground v0.62.0"),
+		"`pdfops ocr` run.go:76, `ocrtext` :75; ocr.go:156; workflow/nodes.go:104 OCRNode (go-images/ocr/lstm); ribbon:402,407 \"Make it searchable\". Limit: `eng` only, model supplied by the user. Linked to BentoPDF's OCR PDF row, which flipped to `have` with playground v0.62.0", "OCR PDF"),
 	a("scan & ocr", "Scan clean-up (deskew, blank removal)", have, `ribbon:391 "Straighten the scan", :331; deskew.go:211`, "Deskew PDF", "Remove Blank Pages"),
 
 	// Export PDF
